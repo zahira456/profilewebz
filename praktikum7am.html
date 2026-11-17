@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum 7 - ResepKu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: #f6f7fb;
+        }
+
+        .report-section {
+            padding-top: 110px;
+            padding-bottom: 70px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+        }
+
+        .report-title {
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .intro-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .section-block {
+            margin-top: 34px;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #212529;
+            color: #fff;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .step-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-wrap {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .report-img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 520px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .info-card {
+            height: 100%;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .info-card h5 {
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid #e9ecef;
+        }
+
+        .repo-box {
+            margin-top: 22px;
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .footer-section {
+            background: #212529;
+            color: #fff;
+            padding: 50px 0 25px;
+        }
+
+        .footer-link,
+        .social-icon {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+
+        .footer-link:hover,
+        .social-icon:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .report-card {
+                padding: 22px;
+            }
+
+            .step-card {
+                padding: 18px;
+            }
+
+            .report-img {
+                max-height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png"
+                     alt="Logo"
+                     style="height: 35px; width: auto; margin-right: 8px;">
+                Zhone
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="report.html">Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<section class="report-section">
+  <div class="container">
+    <div class="report-card">
+      <div class="text-center mb-4">
+        <h2 class="report-title mb-2">Laporan Praktikum 7</h2>
+        <h4 class="text-secondary">List, Grid, Gambar, dan Asset pada ResepKu</h4>
+      </div>
+
+      <div class="intro-box">
+        <p class="mb-0">
+          Praktikum 7 merupakan lanjutan dari project ResepKu pada Modul 6. Praktikum ini membahas
+          penggunaan asset gambar dan custom font, menampilkan foto resep dari internet dengan
+          loading state dan error state, serta menampilkan data resep menggunakan ListView.builder
+          dan GridView.builder. Aplikasi juga dilengkapi tombol untuk mengganti tampilan list dan
+          grid. Pada latihan, ditambahkan filter berdasarkan cuisine dan halaman Favorit dengan
+          thumbnail serta fitur menghapus resep melalui geser ke kiri (Dismissible).
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Tujuan Praktikum</h4>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="info-card">
+            <h5>Asset dan Gambar</h5>
+            <ul class="mb-0">
+              <li>Mendaftarkan asset gambar dan custom font pada pubspec.yaml.</li>
+              <li>Menggunakan Image.asset untuk menampilkan logo dan placeholder.</li>
+              <li>Menampilkan foto dari internet dengan loading state dan error state.</li>
+            </ul>
+          </div></div>
+          <div class="col-md-6"><div class="info-card">
+            <h5>List dan Grid</h5>
+            <ul class="mb-0">
+              <li>Menampilkan data menggunakan ListView.builder dan GridView.builder.</li>
+              <li>Mengganti tampilan list dan grid menggunakan setState().</li>
+              <li>Mempertahankan status favorit melalui Provider pada kedua tampilan.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Alat dan Bahan</h4>
+        <div class="info-card">
+          <ul class="mb-0">
+            <li>Flutter SDK versi stable.</li>
+            <li>Visual Studio Code dengan extension Flutter atau Android Studio.</li>
+            <li>Emulator Android atau perangkat Android.</li>
+            <li>Project Flutter ResepKu dari Modul 6.</li>
+            <li>Asset logo.png dan placeholder.png.</li>
+            <li>Font Poppins-Regular.ttf, Poppins-Medium.ttf, dan Poppins-Bold.ttf.</li>
+            <li>Package provider yang telah digunakan pada Modul 6.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Langkah-Langkah Praktikum</h4>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">1</span>Melanjutkan Project ResepKu Modul 6</div>
+          <div class="step-content">
+            <p>Praktikum dikerjakan dengan melanjutkan project ResepKu dari Modul 6, bukan membuat project baru.
+            Project sebelumnya dipastikan dapat dijalankan terlebih dahulu. Struktur folder yang sudah ada,
+            termasuk models, data, providers, pages, dan widgets, tetap digunakan.</p>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-1.png" class="report-img" alt="Struktur project ResepKu">
+              <p class="image-caption">Gambar 1. Struktur project ResepKu yang dilanjutkan dari Modul 6.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">2</span>Bagian A — Asset Gambar dan Custom Font</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah A.1 — Menyiapkan folder assets</h6>
+            <p>Pada folder utama project dibuat folder <b>assets</b> dengan dua subfolder, yaitu
+            <b>assets/images</b> dan <b>assets/fonts</b>. File logo.png dan placeholder.png diletakkan
+            di assets/images. Selanjutnya, file Poppins-Regular.ttf, Poppins-Medium.ttf, dan
+            Poppins-Bold.ttf diletakkan di assets/fonts.</p>
+
+            <h6 class="fw-bold mt-3">Langkah A.2 — Mendaftarkan asset dan font di pubspec.yaml</h6>
+            <p>Folder gambar didaftarkan melalui bagian assets dengan path assets/images/. Font
+            didaftarkan menggunakan family Poppins dan tiga file font sesuai ketebalannya. Poppins-Regular
+            digunakan sebagai normal, Poppins-Medium menggunakan weight 500, dan Poppins-Bold menggunakan
+            weight 700. Setelah pubspec.yaml disimpan, dijalankan perintah <b>flutter pub get</b>.</p>
+            <pre class="bg-light p-3 rounded"><code>flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700</code></pre>
+
+            <h6 class="fw-bold mt-3">Langkah A.3 — Memasang font di tema aplikasi</h6>
+            <p>Pada MaterialApp di main.dart ditambahkan fontFamily: 'Poppins' pada theme dan darkTheme.
+            Pengaturan themeMode dan builder untuk footer identitas dari Modul 6 tetap dipertahankan,
+            sehingga font digunakan pada tema terang maupun gelap dan identitas tetap tampil.</p>
+
+            <h6 class="fw-bold mt-3">Langkah A.4 — Logo di AppBar</h6>
+            <p>Title pada AppBar HomePage diubah menjadi Row yang berisi Image.asset dengan path
+            assets/images/logo.png dan teks ResepKu. Tinggi logo diatur sebesar 32. Setelah perubahan
+            asset dan font, aplikasi dihentikan lalu dijalankan kembali menggunakan flutter run.</p>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-2.png" class="report-img" alt="Checkpoint 1 logo dan font">
+              <p class="image-caption">Gambar 2. Checkpoint 1 — Logo ResepKu dan font Poppins pada halaman Home.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">3</span>Bagian B — ListView.builder dan Foto Resep</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah B.1 — Membuat widget RecipeImage</h6>
+            <p>Dibuat file baru <b>lib/widgets/recipe_image.dart</b> untuk menampilkan foto resep dari
+            internet. Widget menggunakan Image.network dengan BoxFit.cover. loadingBuilder menampilkan
+            indikator sementara selama gambar diunduh, sedangkan errorBuilder menampilkan
+            assets/images/placeholder.png ketika gambar gagal dimuat. Properti cacheWidth disediakan
+            agar ukuran gambar yang di-decode dapat dibatasi sesuai kebutuhan tampilan.</p>
+
+            <h6 class="fw-bold mt-3">Langkah B.2 — Thumbnail di RecipeTile</h6>
+            <p>File recipe_tile.dart diperbarui dengan mengganti CircleAvatar pada bagian leading menjadi
+            foto berukuran 56 × 56 dp. Foto dibungkus ClipRRect agar sudutnya membulat dan menggunakan
+            RecipeImage(url: recipe.image, cacheWidth: 168). Status favorit tetap dibaca melalui
+            FavoriteProvider dan tombol hati tetap memanggil toggle(recipe).</p>
+
+            <h6 class="fw-bold mt-3">Langkah B.3 — ListView.builder di HomePage</h6>
+            <p>Daftar resep pada HomePage menggunakan ListView.builder dengan itemCount sesuai jumlah
+            data dummyRecipes. Setiap item menampilkan RecipeTile berdasarkan indeks. Tombol Pengaturan
+            dari Modul 6 dan FavoriteBadgeButton tetap dipertahankan pada AppBar.</p>
+
+            <h6 class="fw-bold mt-3">Langkah B.4 — Menguji error state</h6>
+            <p>Pengujian error state dilakukan dengan memutus koneksi internet melalui mode pesawat atau
+            mengubah sementara URL gambar menjadi URL yang salah. Ketika foto tidak dapat dimuat,
+            RecipeImage menampilkan gambar placeholder sehingga tidak muncul tampilan error merah.
+            Setelah pengujian, koneksi atau URL gambar dikembalikan seperti semula.</p>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-3.png" class="report-img" alt="Thumbnail resep">
+              <p class="image-caption">Gambar 3. Checkpoint 2 — Thumbnail foto resep pada halaman Home.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-4.png" class="report-img" alt="Error state placeholder">
+              <p class="image-caption">Gambar 4. Checkpoint 2 — Placeholder ketika foto gagal dimuat.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">4</span>Bagian C — GridView dan Tombol Ganti Tampilan</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah C.1 — Membuat RecipeGridCard</h6>
+            <p>Dibuat file baru <b>lib/widgets/recipe_grid_card.dart</b> untuk menampilkan satu resep
+            dalam bentuk kartu grid. Kartu menampilkan foto resep, nama, informasi cuisine, waktu,
+            rating, dan tombol favorit. RecipeImage digunakan kembali untuk menampilkan foto, sedangkan
+            FavoriteProvider digunakan agar status favorit tetap terhubung dengan halaman lain.</p>
+
+            <h6 class="fw-bold mt-3">Langkah C.2 — Mengubah HomePage menjadi StatefulWidget</h6>
+            <p>HomePage diubah menjadi StatefulWidget dan ditambahkan variabel boolean _isGrid dengan
+            nilai awal false. Tombol IconButton pada AppBar mengubah nilai _isGrid menggunakan setState().
+            Jika _isGrid bernilai false, halaman menampilkan _buildList(). Jika bernilai true, halaman
+            menampilkan _buildGrid(). Grid menggunakan GridView.builder dengan dua kolom, jarak utama
+            dan silang 8 dp, serta childAspectRatio 3/4.</p>
+
+            <h6 class="fw-bold mt-3">Langkah C.3 — Menghitung ukuran kartu</h6>
+            <p>Perhitungan dilakukan untuk layar dengan lebar 360 dp, padding grid 8 dp pada sisi kiri
+            dan kanan, jarak antarkolom 8 dp, serta dua kolom.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light"><tr><th>Perhitungan</th><th>Hasil</th></tr></thead>
+                <tbody>
+                  <tr><td>Lebar area grid</td><td>360 − 8 − 8 = 344 dp</td></tr>
+                  <tr><td>Lebar satu kartu</td><td>(344 − 8) ÷ 2 = <b>168 dp</b></td></tr>
+                  <tr><td>Tinggi satu kartu</td><td>168 × 4 ÷ 3 = <b>224 dp</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mb-0">Dengan demikian, ukuran setiap kartu adalah 168 dp × 224 dp.</p>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-5.png" class="report-img" alt="Tampilan grid ResepKu">
+              <p class="image-caption">Gambar 5. Tampilan grid dengan dua kolom pada halaman Home.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">5</span>Bagian D — Foto di Halaman Detail dan Pengujian</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah D.1 — Foto besar di halaman detail</h6>
+            <p>Pada detail_page.dart ditambahkan import RecipeImage. Foto diletakkan sebagai child
+            pertama pada ListView, dibungkus ClipRRect dan AspectRatio dengan rasio 16:9. Pada foto
+            detail, cacheWidth tidak diisi karena gambar ditampilkan hampir selebar layar.</p>
+
+            <h6 class="fw-bold mt-3">Langkah D.2 — Menguji aplikasi</h6>
+            <p>Aplikasi dihentikan lalu dijalankan kembali. Pengujian dilakukan sesuai enam skenario
+            pada modul untuk memastikan logo, font, thumbnail, tampilan grid, status favorit, halaman
+            detail, dan placeholder bekerja bersama.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr><th>No.</th><th>Skenario</th><th>Hasil yang diharapkan</th><th>Hasil pengujian</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>Membuka aplikasi.</td><td>Logo tampil di AppBar, font Poppins digunakan, dan thumbnail tampil pada setiap resep.</td><td>Diisi setelah pengujian.</td></tr>
+                  <tr><td>2</td><td>Menekan tombol grid di AppBar.</td><td>Resep tampil sebagai kartu dua kolom dan ikon tombol berubah menjadi ikon list.</td><td>Diisi setelah pengujian.</td></tr>
+                  <tr><td>3</td><td>Di mode grid, menekan ikon hati pada Margherita.</td><td>Ikon hati menjadi merah dan badge bertambah.</td><td>Diisi setelah pengujian.</td></tr>
+                  <tr><td>4</td><td>Kembali ke mode list.</td><td>Ikon hati Margherita tetap merah.</td><td>Diisi setelah pengujian.</td></tr>
+                  <tr><td>5</td><td>Menekan kartu Alfredo di mode grid.</td><td>Halaman detail terbuka dengan foto besar di bagian atas.</td><td>Diisi setelah pengujian.</td></tr>
+                  <tr><td>6</td><td>Mengaktifkan mode pesawat, lalu menutup dan membuka aplikasi.</td><td>Gambar placeholder tampil tanpa error merah.</td><td>Diisi setelah pengujian.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-6.png" class="report-img" alt="Checkpoint 3 tampilan grid dan favorit">
+              <p class="image-caption">Gambar 6. Checkpoint 3 — Home dalam mode grid dengan minimal satu resep favorit.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-7.png" class="report-img" alt="Detail resep dengan foto besar">
+              <p class="image-caption">Gambar 7. Checkpoint 3 — Halaman Detail dengan foto besar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Pertanyaan Analisis</h4>
+        <div class="step-card">
+          <h6 class="fw-bold">1. Mengapa status favorit tetap sama saat tampilan berganti dari grid ke list?</h6>
+          <p>Status favorit tetap sama karena data favorit tidak disimpan di dalam RecipeGridCard atau
+          RecipeTile, tetapi dikelola oleh FavoriteProvider sebagai state bersama. Kedua widget membaca
+          status melalui Provider. Ketika tampilan berubah, widget dibangun ulang, tetapi data pada
+          FavoriteProvider tetap tersimpan sehingga ikon hati tetap menunjukkan status yang sama.
+          Hal ini menerapkan state global yang telah dipelajari pada Modul 6.</p>
+
+          <h6 class="fw-bold mt-3">2. Apa yang terjadi jika baris if (loadingProgress == null) return child; dihapus?</h6>
+          <p>Jika baris tersebut dihapus, loadingBuilder tidak memiliki kondisi untuk mengembalikan child
+          ketika proses unduhan selesai. Akibatnya, widget loading dapat terus dikembalikan dan foto yang
+          sudah selesai diunduh tidak ditampilkan sebagaimana mestinya. Baris tersebut diperlukan untuk
+          menampilkan gambar asli ketika loadingProgress bernilai null.</p>
+
+          <h6 class="fw-bold mt-3">3. Berapa pixel gambar yang di-decode dengan dan tanpa cacheWidth: 168?</h6>
+          <p>Tanpa cacheWidth, gambar dapat di-decode pada ukuran aslinya, yaitu 1200 × 800 = 960.000
+          pixel. Dengan cacheWidth 168, lebar hasil decode menjadi 168 pixel. Dengan mempertahankan
+          rasio gambar 1200:800, tinggi perkiraannya adalah 112 pixel, sehingga jumlahnya 168 × 112 =
+          18.816 pixel. Ukuran decode yang lebih kecil mengurangi penggunaan memory. Jika jumlah resep
+          bertambah menjadi 50, pembatasan ukuran decode membantu mencegah penggunaan memory yang
+          berlebihan saat banyak thumbnail ditampilkan.</p>
+
+          <h6 class="fw-bold mt-3">4. Mengapa logo menggunakan Image.asset dan foto resep menggunakan Image.network?</h6>
+          <p>Logo merupakan bagian tetap dari identitas aplikasi sehingga lebih tepat disimpan sebagai
+          asset. Dengan begitu, logo tetap tersedia tanpa koneksi internet dan tidak bergantung pada
+          server luar. Foto resep menggunakan Image.network karena sumbernya berasal dari internet dan
+          dapat berjumlah banyak atau berubah. Jika seluruh foto resep dimasukkan ke asset, ukuran
+          aplikasi akan menjadi lebih besar dan setiap perubahan foto memerlukan pembaruan aplikasi.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Latihan</h4>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">1</span>Latihan 1 — Filter Cuisine</div>
+          <div class="step-content">
+            <p>Latihan ini menambahkan deretan ChoiceChip di bawah AppBar Home. Chip terdiri dari pilihan
+            Semua dan daftar cuisine yang diambil langsung dari dummyRecipes, bukan ditulis secara manual.
+            Ketika salah satu chip dipilih, hanya resep dengan cuisine tersebut yang ditampilkan.
+            Filter berlaku pada tampilan list maupun grid.</p>
+            <p>Di dalam _HomePageState ditambahkan state <b>String? _cuisine</b>. Nilai null berarti
+            seluruh cuisine ditampilkan. Daftar cuisine diperoleh menggunakan
+            <b>dummyRecipes.map((r) =&gt; r.cuisine).toSet()</b>. Body diubah menjadi Column yang berisi
+            SizedBox dengan tinggi 56 untuk ListView horizontal ChoiceChip, kemudian Expanded untuk
+            menampung tampilan list atau grid. Data yang telah difilter digunakan oleh _buildList()
+            dan _buildGrid().</p>
+            <pre class="bg-light p-3 rounded"><code>String? _cuisine;
+
+List get filteredRecipes {
+  if (_cuisine == null) return dummyRecipes;
+
+  return dummyRecipes
+      .where((recipe) => recipe.cuisine == _cuisine)
+      .toList();
+}</code></pre>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-8.png" class="report-img" alt="Filter cuisine pada Home">
+              <p class="image-caption">Gambar 8. Latihan 1 — Filter cuisine pada halaman Home.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">2</span>Latihan 2 — Halaman Favorit yang Lebih Rapi</div>
+          <div class="step-content">
+            <p>Halaman Favorit diperbarui agar menggunakan ListView.separated dengan Divider sebagai
+            pemisah antar-item. Setiap baris menampilkan thumbnail melalui RecipeImage dengan ukuran
+            56 × 56 dp dan cacheWidth 168. Setiap item dibungkus Dismissible agar dapat digeser ke kiri
+            untuk menghapus resep dari daftar favorit.</p>
+            <p>Dismissible menggunakan <b>ValueKey(recipe.id)</b> sebagai key unik dan stabil, bukan
+            index. Ketika item digeser, FavoriteProvider dipanggil melalui toggle(recipe), kemudian
+            SnackBar menampilkan nama resep yang dihapus. Tombol Hapus semua dari Modul 6 tetap
+            dipertahankan, termasuk dialog konfirmasi dan pemanggilan clear().</p>
+            <pre class="bg-light p-3 rounded"><code>return ListView.separated(
+  itemCount: favorite.items.length,
+  separatorBuilder: (context, index) =&gt;
+      const Divider(height: 1),
+  itemBuilder: (context, index) {
+    final recipe = favorite.items[index];
+
+    return Dismissible(
+      key: ValueKey(recipe.id),
+      direction: DismissDirection.endToStart,
+      onDismissed: (direction) {
+        context.read&lt;FavoriteProvider&gt;().toggle(recipe);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${recipe.name} dihapus dari favorit',
+            ),
+          ),
+        );
+      },
+      child: ListTile(
+        leading: SizedBox(
+          width: 56,
+          height: 56,
+          child: RecipeImage(
+            url: recipe.image,
+            cacheWidth: 168,
+          ),
+        ),
+        title: Text(recipe.name),
+        subtitle: Text(recipe.cuisine),
+      ),
+    );
+  },
+);</code></pre>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-9.png" class="report-img" alt="Halaman favorit dengan thumbnail">
+              <p class="image-caption">Gambar 9. Latihan 2 — Halaman Favorit dengan thumbnail dan Divider.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm7/appm7-10.png" class="report-img" alt="Dismissible dan SnackBar">
+              <p class="image-caption">Gambar 10. Latihan 2 — Menghapus resep dengan geser ke kiri dan menampilkan SnackBar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Kesimpulan</h4>
+        <div class="result-box">
+          <p class="mb-0">Praktikum 7 mengembangkan aplikasi ResepKu dengan penggunaan asset gambar,
+          custom font Poppins, dan foto resep dari internet yang dilengkapi loading state serta error
+          state. Data resep ditampilkan dalam bentuk list dan grid menggunakan ListView.builder dan
+          GridView.builder. Pergantian tampilan dikelola dengan setState(), sedangkan status favorit
+          tetap dikelola oleh Provider agar dapat digunakan bersama oleh berbagai widget. Pada latihan,
+          aplikasi dilengkapi filter cuisine dan halaman Favorit yang lebih rapi dengan thumbnail,
+          Divider, Dismissible, serta SnackBar. Perhitungan grid pada layar 360 dp menghasilkan ukuran
+          kartu 168 dp × 224 dp.</p>
+        </div>
+      </div>
+
+      <div class="repo-box">
+        <h5 class="fw-bold mb-2">Repository GitHub</h5>
+        <p class="text-secondary mb-3">Source code project ResepKu dapat dilihat melalui repository berikut.</p>
+        <a href="https://github.com/zahira456/2411532015_KelasA_AppMob_ResepKu/tree/praktikum7" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          <i class="bi bi-github me-2"></i>Lihat Repository GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Zhone</h5>
+                <p class="small mt-2 mb-0">
+                    Website portfolio pribadi saya yang berisi informasi tentang diri saya,
+                    proyek yang telah saya buat, serta laporan praktikum.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled mt-2 mb-0">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="about.html" class="footer-link">About</a></li>
+                    <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+                    <li><a href="report.html" class="footer-link">Report</a></li>
+                    <li><a href="kontak.html" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Follow Me</h5>
+                <div class="d-flex mt-2">
+                    <a href="https://www.instagram.com/za_niverse/" class="social-icon me-3" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://github.com/zahira456" class="social-icon me-3" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 pt-3 border-top border-secondary">
+            <p class="mb-0 small">&copy; 2025 Zahira. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
