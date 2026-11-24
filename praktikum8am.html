@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum 7 - ResepKu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: #f6f7fb;
+        }
+
+        .report-section {
+            padding-top: 110px;
+            padding-bottom: 70px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+        }
+
+        .report-title {
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .intro-box {
+            background: #f8f9fa;
+            border-left: 4px solid #212529;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .section-block {
+            margin-top: 34px;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #212529;
+            color: #fff;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .step-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .image-wrap {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .report-img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            max-height: 520px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .info-card {
+            height: 100%;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .info-card h5 {
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid #e9ecef;
+        }
+
+        .repo-box {
+            margin-top: 22px;
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .footer-section {
+            background: #212529;
+            color: #fff;
+            padding: 50px 0 25px;
+        }
+
+        .footer-link,
+        .social-icon {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+
+        .footer-link:hover,
+        .social-icon:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .report-card {
+                padding: 22px;
+            }
+
+            .step-card {
+                padding: 18px;
+            }
+
+            .report-img {
+                max-height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png"
+                     alt="Logo"
+                     style="height: 35px; width: auto; margin-right: 8px;">
+                Zhone
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="report.html">Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<section class="report-section">
+  <div class="container">
+    <div class="report-card">
+      <div class="text-center mb-4">
+        <h2 class="report-title mb-2">Laporan Praktikum 8</h2>
+        <h4 class="text-secondary">HTTP Request dan Integrasi API pada ResepKu</h4>
+      </div>
+
+      <div class="intro-box">
+        <p class="mb-0">
+          Praktikum 8 membahas pengambilan data resep dari REST API menggunakan HTTP Request,
+          menampilkan data dengan FutureBuilder, serta mengirim resep baru menggunakan POST.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Tujuan Praktikum</h4>
+        <div class="info-card">
+          <ul class="mb-0">
+            <li>Membuat model Recipe dari JSON.</li>
+            <li>Mengambil data resep menggunakan HTTP GET.</li>
+            <li>Menampilkan loading, error, dan data menggunakan FutureBuilder.</li>
+            <li>Mengirim resep baru menggunakan HTTP POST.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Alat dan Bahan</h4>
+        <div class="info-card">
+          <ul class="mb-0">
+            <li>Flutter SDK dan Visual Studio Code.</li>
+            <li>Emulator atau HP Android.</li>
+            <li>Project ResepKu Modul 7.</li>
+            <li>Package http dan API DummyJSON.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Langkah-Langkah Praktikum</h4>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">1</span>Bagian A — Mengenal API dan Model fromJson</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah A.1 — Membaca respons API</h6>
+            <p>Respons API dibuka melalui <b>https://dummyjson.com/recipes?limit=2</b>. Data resep berada pada key <b>recipes</b>.</p>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light"><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead>
+                <tbody>
+                  <tr><td>Nilai total</td><td>50</td></tr>
+                  <tr><td>Key daftar resep</td><td>recipes</td></tr>
+                  <tr><td>Tipe rating resep pertama</td><td>double</td></tr>
+                  <tr><td>Tiga key yang belum ada di model Modul 7</td><td>tags, userId, reviewCount</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h6 class="fw-bold mt-3">Langkah A.2 — Memasang package http</h6>
+            <p>Package dipasang dengan perintah <b>flutter pub add http</b>.</p>
+            <h6 class="fw-bold mt-3">Langkah A.3 — Memperbarui model Recipe</h6>
+            <p>Model Recipe ditambahkan factory <b>fromJson</b> dan field <b>instructions</b>. Nilai rating dibaca sebagai num lalu diubah menjadi double.</p>
+            <h6 class="fw-bold mt-3">Langkah A.4 — Menghapus data dummy</h6>
+            <p>File <b>lib/data/dummy_recipes.dart</b> dihapus karena data resep akan diambil dari API.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">2</span>Bagian B — RecipeService dan FutureBuilder</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah B.1 — Membuat RecipeService</h6>
+            <p>File <b>recipe_service.dart</b> dibuat untuk mengambil 50 resep melalui GET <b>/recipes?limit=50</b>. Request menggunakan timeout 10 detik dan pemeriksaan status response.</p>
+            <h6 class="fw-bold mt-3">Langkah B.2 — Mendaftarkan Provider</h6>
+            <p>RecipeService didaftarkan pada MultiProvider di <b>main.dart</b>. Setelah itu dilakukan hot restart.</p>
+            <h6 class="fw-bold mt-3">Langkah B.3 — Membuat ErrorView</h6>
+            <p>Widget ErrorView menampilkan pesan kesalahan dan tombol <b>Coba lagi</b>.</p>
+            <h6 class="fw-bold mt-3">Langkah B.4 — Menggunakan FutureBuilder</h6>
+            <p>HomePage mengambil data melalui FutureBuilder. Future dibuat di initState, sedangkan refresh dan coba lagi memanggil ulang request.</p>
+            <h6 class="fw-bold mt-3">Langkah B.5 — Menampilkan langkah memasak</h6>
+            <p>Bagian detail resep ditambahkan daftar <b>instructions</b> setelah daftar bahan.</p>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-1.png" class="report-img" alt="Loading aplikasi ResepKu">
+              <p class="image-caption">Gambar 1. Checkpoint 1 — Indikator loading saat mengambil data dari API.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-2.png" class="report-img" alt="Home berisi resep dari API">
+              <p class="image-caption">Gambar 2. Checkpoint 1 — Halaman Home menampilkan resep dari server.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-3.png" class="report-img" alt="Detail resep dan langkah memasak">
+              <p class="image-caption">Gambar 3. Checkpoint 1 — Halaman Detail menampilkan bahan dan langkah memasak.</p>
+            </div>
+            <h6 class="fw-bold mt-3">Langkah B.6 — Menguji error state dan refresh</h6>
+            <p>Mode pesawat diaktifkan untuk menguji ErrorView. Setelah koneksi dipulihkan, tombol Coba lagi dan pull-to-refresh digunakan untuk memuat data kembali.</p>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-4.png" class="report-img" alt="ErrorView saat mode pesawat">
+              <p class="image-caption">Gambar 4. Checkpoint 2 — ErrorView saat perangkat tidak terhubung ke internet.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-5.png" class="report-img" alt="Pull to refresh">
+              <p class="image-caption">Gambar 5. Checkpoint 2 — Proses pull-to-refresh pada daftar resep.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">3</span>Bagian C — Mengirim Resep Baru (POST)</div>
+          <div class="step-content">
+            <h6 class="fw-bold">Langkah C.1 — Method addRecipe</h6>
+            <p>Method <b>addRecipe</b> ditambahkan pada RecipeService untuk mengirim data menggunakan POST ke <b>/recipes/add</b>.</p>
+            <h6 class="fw-bold mt-3">Langkah C.2 — Membuat AddRecipePage</h6>
+            <p>Halaman form berisi nama resep, cuisine, dan waktu memasak. Form menggunakan validator sebelum data dikirim.</p>
+            <h6 class="fw-bold mt-3">Langkah C.3 — Menambahkan tombol tambah</h6>
+            <p>FloatingActionButton ditambahkan pada HomePage untuk membuka AddRecipePage.</p>
+            <h6 class="fw-bold mt-3">Langkah C.4 — Mencoba POST</h6>
+            <p>Form diuji dalam keadaan kosong, kemudian diisi dengan Rendang, Indonesian, dan 180 menit. Respons server ditampilkan melalui SnackBar. DummyJSON hanya menyimulasikan penyimpanan.</p>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-6.png" class="report-img" alt="Validasi form tambah resep">
+              <p class="image-caption">Gambar 6. Checkpoint 3 — Pesan validasi ketika form tambah resep belum diisi.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-7.png" class="report-img" alt="SnackBar hasil POST">
+              <p class="image-caption">Gambar 7. Checkpoint 3 — SnackBar menampilkan ID resep dari server setelah POST.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">4</span>Bagian D — Pengujian</div>
+          <div class="step-content">
+            
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light"><tr><th>No.</th><th>Skenario</th><th>Hasil yang diharapkan</th><th>Sesuai?</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Membuka aplikasi.</td><td>Loading, lalu 50 resep tampil.</td><td>✔️</td></tr>
+                  <tr><td>2</td><td>Favoritkan dua resep lalu refresh.</td><td>Ikon hati tetap merah dan badge tetap 2.</td><td>✔️</td></tr>
+                  <tr><td>3</td><td>Mengganti grid dan list.</td><td>Tidak muncul loading baru.</td><td>✔️</td></tr>
+                  <tr><td>4</td><td>Membuka detail resep.</td><td>Foto, porsi, bahan, dan langkah tampil.</td><td>✔️</td></tr>
+                  <tr><td>5</td><td>Mengaktifkan mode pesawat lalu hot restart.</td><td>ErrorView dan tombol Coba lagi tampil.</td><td>✔️</td></tr>
+                  <tr><td>6</td><td>Mematikan mode pesawat lalu menekan Coba lagi.</td><td>Daftar resep tampil kembali.</td><td>✔️</td></tr>
+                  <tr><td>7</td><td>Mengirim resep baru.</td><td>SnackBar menampilkan ID dari server.</td><td>✔️</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Pertanyaan Analisis</h4>
+        <div class="step-card">
+          <h6 class="fw-bold">1. Mengapa status favorit tetap benar setelah refresh?</h6>
+          <p>FavoriteProvider membandingkan resep berdasarkan id, sehingga objek Recipe baru dari JSON tetap dikenali sebagai resep yang sama.</p>
+          <h6 class="fw-bold mt-3">2. Mengapa tombol grid tidak memunculkan loading?</h6>
+          <p>Future dibuat satu kali di initState. Jika dibuat di build, setiap setState dapat mengirim request baru dan memunculkan loading kembali.</p>
+          <h6 class="fw-bold mt-3">3. Apa keuntungan menggunakan RecipeService?</h6>
+          <p>Kode request terpisah dari tampilan dan dapat digunakan kembali. Pengujian juga lebih mudah karena client dapat diganti dengan MockClient.</p>
+          <h6 class="fw-bold mt-3">4. Mengapa resep hasil POST tidak muncul setelah refresh?</h6>
+          <p>DummyJSON hanya menyimulasikan POST dan tidak menyimpan data secara permanen. Pada server sungguhan, data disimpan di database lalu daftar diperbarui dari respons server atau request GET.</p>
+          <h6 class="fw-bold mt-3">5. Apa fungsi pemeriksaan mounted?</h6>
+          <p>Pemeriksaan mounted mencegah penggunaan BuildContext atau setState setelah halaman ditutup ketika request masih berjalan.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Latihan</h4>
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">1</span>Latihan 1 — Pencarian Resep</div>
+          <div class="step-content">
+            <p>Method searchRecipes ditambahkan pada RecipeService untuk mengambil hasil dari endpoint <b>/recipes/search?q=</b>. SearchPage menggunakan TextField dan FutureBuilder untuk menampilkan hasil pencarian, hasil kosong, atau error.</p>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-8.png" class="report-img" alt="Halaman pencarian resep">
+              <p class="image-caption">Gambar 8. Latihan 1 — Halaman pencarian dan hasil resep.</p>
+            </div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">2</span>Latihan 2 — Mengubah dan Menghapus Resep</div>
+          <div class="step-content">
+            <p>PopupMenuButton ditambahkan pada halaman detail. Fitur Ubah mengirim PUT untuk mengganti nama resep, sedangkan fitur Hapus meminta konfirmasi sebelum mengirim DELETE. Hasil request ditampilkan melalui SnackBar.</p>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-9.png" class="report-img" alt="Menu ubah dan hapus resep">
+              <p class="image-caption">Gambar 9. Latihan 2 — Menu ubah dan hapus pada halaman Detail.</p>
+            </div>
+            <div class="image-wrap">
+              <img src="images/appm8/appm8-10.png" class="report-img" alt="Dialog dan hasil ubah atau hapus">
+              <p class="image-caption">Gambar 10. Latihan 2 — Dialog konfirmasi atau SnackBar hasil PUT/DELETE.</p>
+            </div>
+          </div>
+        </div>
+       
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Kesimpulan</h4>
+        <div class="result-box">
+          <p class="mb-0">Pada praktikum ini, aplikasi ResepKu diintegrasikan dengan REST API DummyJSON untuk mengambil, menampilkan, dan mengirim data resep. Aplikasi juga menangani loading, error, refresh, serta validasi form.</p>
+        </div>
+      </div>
+
+      <div class="repo-box">
+        <h5 class="fw-bold mb-2">Repository GitHub</h5>
+        <p class="text-secondary mb-3">Source code project ResepKu dapat dilihat melalui repository berikut.</p>
+        <a href="https://github.com/zahira456/2411532015_KelasA_AppMob_ResepKu/tree/praktikum8" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          <i class="bi bi-github me-2"></i>Lihat Repository GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Zhone</h5>
+                <p class="small mt-2 mb-0">
+                    Website portfolio pribadi saya yang berisi informasi tentang diri saya,
+                    proyek yang telah saya buat, serta laporan praktikum.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled mt-2 mb-0">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="about.html" class="footer-link">About</a></li>
+                    <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+                    <li><a href="report.html" class="footer-link">Report</a></li>
+                    <li><a href="kontak.html" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Follow Me</h5>
+                <div class="d-flex mt-2">
+                    <a href="https://www.instagram.com/za_niverse/" class="social-icon me-3" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://github.com/zahira456" class="social-icon me-3" aria-label="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 pt-3 border-top border-secondary">
+            <p class="mb-0 small">&copy; 2025 Zahira. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
