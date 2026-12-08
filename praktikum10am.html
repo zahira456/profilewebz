@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum 10 - Animasi, Firebase, dan APK Rilis ResepKu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        body { background: #f6f7fb; }
+        .report-section { padding-top: 110px; padding-bottom: 70px; }
+        .report-card { background: #ffffff; border: 0; border-radius: 20px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); padding: 32px; }
+        .report-title { font-weight: 700; line-height: 1.35; }
+        .intro-box { background: #f8f9fa; border-left: 4px solid #212529; border-radius: 12px; padding: 18px 20px; }
+        .section-block { margin-top: 34px; }
+        .section-heading { font-weight: 700; margin-bottom: 16px; }
+        .step-card { background: #ffffff; border: 1px solid #e9ecef; border-radius: 18px; padding: 24px; margin-bottom: 24px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .step-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07); }
+        .step-number { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #212529; color: #fff; font-weight: 700; margin-right: 10px; flex-shrink: 0; }
+        .step-title { display: flex; align-items: center; font-weight: 700; margin-bottom: 14px; }
+        .step-content p:last-child { margin-bottom: 0; }
+        .image-wrap { margin-top: 20px; padding: 16px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 16px; text-align: center; }
+        .report-img { display: block; width: auto; max-width: 100%; max-height: 520px; height: auto; object-fit: contain; margin: 0 auto; border-radius: 10px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10); }
+        .image-caption { margin-top: 10px; margin-bottom: 0; font-size: 0.9rem; color: #6c757d; }
+        .info-card { height: 100%; border: 1px solid #e9ecef; border-radius: 16px; padding: 20px; background: #fff; }
+        .info-card h5 { font-weight: 700; margin-bottom: 14px; }
+        .result-box { background: #f8f9fa; border-radius: 16px; padding: 22px; border: 1px solid #e9ecef; }
+        .repo-box { margin-top: 22px; padding: 22px; background: #fff; border: 1px solid #e9ecef; border-radius: 16px; text-align: center; }
+        .footer-section { background: #212529; color: #fff; padding: 50px 0 25px; }
+        .footer-link, .social-icon { color: #adb5bd; text-decoration: none; }
+        .footer-link:hover, .social-icon:hover { color: #fff; }
+        @media (max-width: 768px) {
+            .report-card { padding: 22px; }
+            .step-card { padding: 18px; }
+            .report-img { max-height: 420px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png" alt="Logo" style="height: 35px; width: auto; margin-right: 8px;">
+                Zhone
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="report.html">Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<section class="report-section">
+  <div class="container">
+    <div class="report-card">
+
+      <div class="text-center mb-4">
+        <h2 class="report-title mb-2">Laporan Praktikum 10</h2>
+        <h4 class="text-secondary">Animasi, Firebase Authentication, dan APK Rilis pada ResepKu</h4>
+      </div>
+      <div class="intro-box">
+        <p class="mb-0">Praktikum 10 melanjutkan aplikasi Flutter ResepKu dengan <b>Hero animation</b> dan <b>AnimatedSwitcher</b>, login email/password menggunakan <b>Firebase Authentication</b>, pengujian dengan objek tiruan, serta pembuatan <b>APK rilis</b> versi 1.0.0 yang ditandatangani.</p>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Tujuan Praktikum</h4>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="info-card"><h5>Animasi dan Autentikasi</h5>
+            <ul class="mb-0"><li>Menerapkan Hero dan AnimatedSwitcher.</li><li>Menghubungkan Flutter dengan Firebase.</li><li>Membuat halaman masuk/daftar dan AuthGate.</li></ul>
+          </div></div>
+          <div class="col-md-6"><div class="info-card"><h5>Pengujian dan Rilis</h5>
+            <ul class="mb-0"><li>Menguji alur login dengan FakeAuthService.</li><li>Menambahkan ikon, nama, dan izin INTERNET.</li><li>Membangun APK rilis yang ditandatangani.</li></ul>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Alat dan Bahan</h4>
+        <div class="info-card"><ul class="mb-0">
+          <li>Flutter SDK, Visual Studio Code, dan perangkat Android.</li>
+          <li>Akun Google, Firebase Console, Node.js, Firebase CLI, dan FlutterFire CLI.</li>
+          <li>Package firebase_core, firebase_auth, dan flutter_launcher_icons.</li>
+          <li>keytool dari JDK dan project ResepKu dari Praktikum 9.</li>
+        </ul></div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Langkah-Langkah Praktikum</h4>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">1</span>Hero dan Ikon Favorit Beranimasi</div>
+          <div class="step-content">
+            <p>Widget <b>RecipeHero</b> membuat tag yang sama untuk foto resep di list, grid, dan detail. Ikon hati dibungkus <b>AnimatedSwitcher</b> sehingga berganti dengan animasi skala.</p>
+            <pre><code>static String tagFor(int recipeId) =&gt; 'recipe-image-$recipeId';</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-1.png" class="report-img" alt="Hero animation"><p class="image-caption">Gambar 1. Foto resep saat berpindah dengan Hero animation</p></div>
+            <div class="image-wrap"><img src="images/appm10/appm10-2.png" class="report-img" alt="Halaman detail"><p class="image-caption">Gambar 2. Halaman detail resep</p></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">2</span>Menghubungkan Firebase</div>
+          <div class="step-content">
+            <p>Project Firebase dibuat, metode <b>Email/Password</b> diaktifkan, lalu project Flutter dihubungkan dengan FlutterFire CLI.</p>
+            <pre><code>firebase login
+dart pub global activate flutterfire_cli
+flutterfire configure
+flutter pub add firebase_core firebase_auth</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-3.png" class="report-img" alt="Email/Password aktif"><p class="image-caption">Gambar 3. Metode Email/Password pada Firebase Console</p></div>
+            
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">3</span>Login, AuthGate, dan Keluar</div>
+          <div class="step-content">
+            <p><b>AuthService</b> menjadi kontrak autentikasi. <b>AuthGate</b> menampilkan LoginPage atau HomePage sesuai status login. Halaman Pengaturan menampilkan email akun dan tombol Keluar.</p>
+            <pre><code>final email = snapshot.data;
+return email == null ? const LoginPage() : const HomePage();</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-4.png" class="report-img" alt="Password salah"><p class="image-caption">Gambar 4. Pesan error ketika password salah</p></div>
+            <div class="image-wrap"><img src="images/appm10/appm10-5.png" class="report-img" alt="Akun di Pengaturan"><p class="image-caption">Gambar 5. Email akun dan tombol Keluar di Pengaturan</p></div>
+            <div class="image-wrap"><img src="images/appm10/appm10-6.png" class="report-img" alt="Firebase Users"><p class="image-caption">Gambar 6. Akun terdaftar pada Firebase Authentication</p></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">4</span>Ikon, Signing, dan APK Rilis</div>
+          <div class="step-content">
+            <p>Nama aplikasi diubah menjadi <b>ResepKu</b>, izin INTERNET ditambahkan, ikon dibuat, versi diubah menjadi <b>1.0.0+10</b>, dan signing rilis diatur menggunakan upload keystore.</p>
+            <pre><code>dart run flutter_launcher_icons
+flutter build apk --split-per-abi</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-7.png" class="report-img" alt="Ikon ResepKu"><p class="image-caption">Gambar 7. Ikon ResepKu pada launcher</p></div>
+            <div class="image-wrap"><img src="images/appm10/appm10-8.png" class="report-img" alt="HomePage APK rilis"><p class="image-caption">Gambar 8. HomePage dari APK rilis</p></div>
+          </div>
+        </div>
+
+
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">5</span>Latihan 1 — Lupa Password</div>
+          <div class="step-content">
+            <p>Tombol <b>Lupa password?</b> hanya tampil pada mode masuk. Format email diperiksa, lalu email reset dikirim dan SnackBar ditampilkan.</p>
+            <pre><code>final invalid = _validateEmail(_emailController.text);
+if (invalid != null) {
+  setState(() =&gt; _error = invalid);
+  return;
+}
+final auth = context.read&lt;AuthService&gt;();
+final messenger = ScaffoldMessenger.of(context);
+// ...
+await auth.sendPasswordReset(_emailController.text.trim());
+messenger.showSnackBar(
+  const SnackBar(
+    content: Text('Jika email terdaftar, tautan reset sudah dikirim.'),
+  ),
+);</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-9.png" class="report-img" alt="SnackBar reset"><p class="image-caption">Gambar 9. SnackBar setelah meminta reset password</p></div>
+            <div class="image-wrap"><img src="images/appm10/appm10-10.png" class="report-img" alt="Email reset"><p class="image-caption">Gambar 10. Email reset password yang diterima</p></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-number">6</span>Latihan 2 — Ketuk Dua Kali untuk Favorit</div>
+          <div class="step-content">
+            <p>Ketuk dua kali pada foto menambahkan resep ke favorit tanpa menghapus yang sudah ada. Hati putih meletup menggunakan AnimationController 700 ms dan <b>Curves.elasticOut</b>.</p>
+            <pre><code>void _onDoubleTapImage() {
+  final favorites = context.read&lt;FavoriteProvider&gt;();
+  if (!favorites.isFavorite(widget.recipe)) {
+    favorites.toggle(widget.recipe);
+  }
+  _heartController.forward(from: 0);
+}</code></pre>
+            <div class="image-wrap"><img src="images/appm10/appm10-11.png" class="report-img" alt="Hati meletup"><p class="image-caption">Gambar 11. Animasi hati setelah foto diketuk dua kali</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Pengujian APK Rilis</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light"><tr><th>No.</th><th>Skenario Pengujian</th><th>Hasil yang Diharapkan</th><th>Sesuai?</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Buka aplikasi pertama kali.</td><td>Halaman Masuk tampil.</td><td>✔️</td></tr>
+              <tr><td>2</td><td>Daftar akun baru.</td><td>HomePage tampil; akun muncul di Console.</td><td>✔️</td></tr>
+              <tr><td>3</td><td>Tutup lalu buka lagi aplikasi.</td><td>Langsung HomePage.</td><td>✔️</td></tr>
+              <tr><td>4</td><td>Keluar dari Pengaturan.</td><td>Kembali ke halaman Masuk tanpa halaman lain di atasnya.</td><td>✔️</td></tr>
+              <tr><td>5</td><td>Masuk dengan password salah.</td><td>Pesan "Email atau password salah."</td><td>✔️</td></tr>
+              <tr><td>6</td><td>Ketuk resep di list dan grid.</td><td>Foto beranimasi ke halaman detail.</td><td>✔️</td></tr>
+              <tr><td>7</td><td>Aktifkan mode pesawat, lalu buka aplikasi.</td><td>Favorit tetap tampil; daftar resep menampilkan error dan tombol Coba lagi.</td><td>✔️</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Pertanyaan Analisis</h4>
+        <div class="step-card">
+          <h6 class="fw-bold">1. Mengapa tag Hero memakai id resep, dan apa yang terjadi jika semua foto memakai tag yang sama?</h6>
+          <p>Id resep bersifat unik, sehingga Flutter dapat memasangkan foto asal dengan foto tujuan yang benar. Jika semua foto memakai tag yang sama, ada beberapa Hero dengan tag kembar dalam satu halaman dan Flutter memunculkan error saat berpindah halaman.</p>
+          <h6 class="fw-bold mt-3">2. Mengapa AuthGate menyimpan Stream di initState?</h6>
+          <p>Alasannya sama dengan Future pada FutureBuilder. Jika Stream dibuat di build, setiap build ulang menghasilkan Stream baru, StreamBuilder berlangganan ulang, dan indikator loading dapat muncul kembali. Di initState, Stream cukup dibuat sekali.</p>
+          <h6 class="fw-bold mt-3">3. Mengapa kode invalid-credential lebih aman?</h6>
+          <p>Pesannya tidak mengungkap apakah suatu email terdaftar. Hal ini mempersulit penyerang mengumpulkan daftar akun yang valid dengan mencoba banyak email.</p>
+          <h6 class="fw-bold mt-3">4. Mengapa flutter run berjalan normal, tetapi APK rilis tanpa izin INTERNET tidak dapat memuat data?</h6>
+          <p>Mode debug mendapat izin INTERNET dari manifest debug, sedangkan build rilis tidak memakai manifest tersebut. Karena itu izin harus ditulis pada manifest utama.</p>
+          <h6 class="fw-bold mt-3">5. Apa akibat favorit di SQLite jika dua akun bergantian login, dan bagaimana Firestore mengatasinya?</h6>
+          <p>Database lokal tidak dipisahkan per akun, sehingga akun kedua melihat dan dapat mengubah favorit akun pertama. Dengan Cloud Firestore, favorit disimpan pada <b>users/{uid}/favorites/{recipeId}</b> dan Security Rules membatasi akses hanya untuk pemilik uid.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h4 class="section-heading">Kesimpulan</h4>
+        <div class="result-box">
+          <p class="mb-0">Praktikum 10 menerapkan animasi Hero dan AnimatedSwitcher, autentikasi Firebase, serta persiapan APK rilis pada ResepKu. Kontrak AuthService memisahkan widget dari Firebase sehingga alur login dapat diuji dengan objek tiruan. Latihan wajib menambahkan reset password dan favorit melalui ketuk dua kali. Build rilis memerlukan penandatanganan dengan keystore dan izin INTERNET pada manifest utama.</p>
+        </div>
+      </div>
+
+      <div class="repo-box">
+        <h5 class="fw-bold mb-2">Repository GitHub</h5>
+        <p class="text-secondary mb-3">Source code Praktikum 10 ResepKu dapat dilihat melalui branch praktikum10 pada repository berikut.</p>
+        <a href="https://github.com/zahira456/2411532015_KelasA_AppMob_ResepKu/tree/praktikum10" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          <i class="bi bi-github me-2"></i>Lihat Repository GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Zhone</h5>
+                <p class="small mt-2 mb-0">Website portfolio pribadi saya yang berisi informasi tentang diri saya, proyek yang telah saya buat, serta laporan praktikum.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled mt-2 mb-0">
+                    <li><a href="index.html" class="footer-link">Home</a></li>
+                    <li><a href="about.html" class="footer-link">About</a></li>
+                    <li><a href="portfolio.html" class="footer-link">Portfolio</a></li>
+                    <li><a href="report.html" class="footer-link">Report</a></li>
+                    <li><a href="kontak.html" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Follow Me</h5>
+                <div class="d-flex mt-2">
+                    <a href="https://www.instagram.com/za_niverse/" class="social-icon me-3" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://github.com/zahira456" class="social-icon me-3" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4 pt-3 border-top border-secondary">
+            <p class="mb-0 small">&copy; 2025 Zahira. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
